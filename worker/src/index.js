@@ -213,7 +213,8 @@ export default {
 
       return fail("Route not found.", 404, origin);
     } catch (error) {
-      return fail("Server error. Check Worker logs for details.", 500, origin);
+      console.error("GODGEN AI request failed:", error?.stack || error?.message || String(error));
+      return fail("Server error. The request failed. Please retry; if it continues, contact the owner with the error time.", 500, origin);
     }
   }
 };
