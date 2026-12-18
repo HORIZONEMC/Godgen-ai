@@ -1,76 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090611">
-  <meta name="description" content="GODGEN AI — imagine beyond. A creative image generation workspace.">
-  <title>GODGEN AI — Imagine Beyond</title>
-  <style>
-    :root{color-scheme:dark;--bg:#090611;--panel:#120d1d;--line:#30213f;--purple:#a855f7;--pink:#d946ef;--muted:#aa9bb9}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#51208055,transparent 48%),var(--bg);color:#f8f5fc;font-family:Inter,system-ui,Arial,sans-serif}
-    header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#090611cc;position:sticky;top:0;backdrop-filter:blur(14px);z-index:2}
-    .brand{font-weight:900;letter-spacing:.08em;font-size:20px}.brand b{color:#c084fc}.status{font-size:11px;color:#c4b5d5;border:1px solid var(--line);padding:7px 10px;border-radius:99px}
-    main{width:min(900px,100%);margin:0 auto;padding:76px 20px 55px}
-    .hero{text-align:center;margin-bottom:38px}.eyebrow{color:#c084fc;text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:700}
-    h1{font-size:clamp(42px,9vw,76px);line-height:1.03;margin:14px 0;background:linear-gradient(100deg,#fff 20%,#d8b4fe 55%,#a855f7 90%);background-clip:text;color:transparent;letter-spacing:-.055em}
-    .sub{color:var(--muted);font-size:15px;line-height:1.6;max-width:540px;margin:0 auto}
-    .workspace{border:1px solid #7542a055;background:linear-gradient(145deg,#171021,#0f0b17);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 22px 80px #0008,0 0 55px #8b35d51a}
-    label{display:block;font-size:13px;font-weight:700;margin:0 0 10px}
-    textarea,select{width:100%;border:1px solid #443052;background:#0b0811;color:#f8f5fc;border-radius:12px;padding:14px;font:inherit;outline:none}
-    textarea{min-height:130px;resize:vertical;line-height:1.5}textarea:focus,select:focus{border-color:#a855f7;box-shadow:0 0 0 3px #a855f722}
-    .hint{color:#82758f;font-size:11px;margin-top:8px}
-    .options{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px}
-    .generate{width:100%;margin-top:24px;padding:16px;border:0;border-radius:12px;background:linear-gradient(100deg,#7e22ce,#c026d3);color:white;font-weight:800;letter-spacing:.06em;font-size:14px}
-    .generate:active{transform:scale(.99);filter:brightness(1.12)}
-    .notice{display:none;margin-top:18px;padding:14px;border:1px solid #69458b;background:#21132f;border-radius:12px;color:#e9d5ff;font-size:13px;line-height:1.55}
-    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-    .feature{border:1px solid #ffffff12;background:#ffffff06;border-radius:13px;padding:15px}.feature strong{display:block;font-size:13px;margin-bottom:5px}.feature span{font-size:11px;color:var(--muted);line-height:1.45}
-    footer{text-align:center;padding:25px;color:#776b85;font-size:11px;border-top:1px solid #ffffff0d}
-    @media(max-width:560px){header{height:62px;padding:0 18px}.brand{font-size:17px}.status{font-size:10px}main{padding:54px 15px 38px}.options{grid-template-columns:1fr}.features{grid-template-columns:1fr}.hero{margin-bottom:28px}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090611">
+<meta name="description" content="GODGEN AI — imagine beyond. A creative AI workspace.">
+<title>GODGEN AI — Imagine Beyond</title>
+<style>
+:root{color-scheme:dark;--bg:#090611;--panel:#130e1d;--panel2:#1b1328;--line:#342344;--purple:#a855f7;--pink:#d946ef;--muted:#aa9bb9;--green:#86efac}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#51208055,transparent 48%),var(--bg);color:#f8f5fc;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+header{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#090611dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.brand{font-size:20px;font-weight:900;letter-spacing:.08em}.brand b{color:#c084fc}.right{display:flex;align-items:center;gap:10px}.pill{font-size:10px;color:#d8b4fe;border:1px solid #70469a;padding:7px 10px;border-radius:99px;letter-spacing:.08em}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(100deg,#7e22ce,#c026d3);color:white;font-weight:750;font-size:12px}button:disabled{opacity:.5;cursor:not-allowed}.ghost{background:#21162f;border:1px solid var(--line)}main{width:min(1120px,100%);padding:40px 18px 60px;margin:auto}
+.hero{text-align:center;margin:20px 0 32px}.eyebrow{font-size:10px;color:#c084fc;letter-spacing:.22em;text-transform:uppercase;font-weight:800}h1{font-size:clamp(40px,8vw,68px);line-height:1;margin:13px 0;background:linear-gradient(100deg,#fff,#d8b4fe 55%,#a855f7);background-clip:text;color:transparent;letter-spacing:-.05em}.sub{color:var(--muted);max-width:600px;margin:auto;line-height:1.6;font-size:14px}
+.layout{display:grid;grid-template-columns:205px 1fr;gap:16px}.side,.panel,.card{background:linear-gradient(145deg,#171021,#100b18);border:1px solid var(--line);border-radius:17px}.side{padding:14px;height:max-content}.nav{width:100%;text-align:left;margin:4px 0;background:transparent;color:#c9bbd5;border:1px solid transparent}.nav.active,.nav:hover{background:#29183a;border-color:#593778;color:white}.side small{display:block;color:#897b96;padding:14px 8px 5px;font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+.content{min-width:0}.panel{padding:clamp(17px,3vw,25px);box-shadow:0 18px 60px #0005}.panel h2{margin:0 0 6px;font-size:21px}.muted{color:var(--muted);font-size:12px;line-height:1.55}.field{margin-top:18px}label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}textarea,input,select{width:100%;background:#0b0811;color:white;border:1px solid #493357;border-radius:10px;padding:13px;font:inherit;outline:none}textarea{min-height:125px;resize:vertical}textarea:focus,input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a855f722}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.wide{width:100%;margin-top:18px;padding:14px}.notice{margin-top:14px;padding:12px;border:1px solid #67448a;background:#21132f;border-radius:10px;color:#e9d5ff;font-size:12px;line-height:1.5}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}.stat{padding:14px;border:1px solid #ffffff13;border-radius:12px;background:#ffffff06}.stat b{display:block;font-size:22px;color:#e9d5ff}.stat span{font-size:10px;color:var(--muted)}.bar{height:7px;background:#30213f;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9333ea,#d946ef)}
+.chatbox{height:300px;overflow:auto;border:1px solid #39284a;background:#0b0811;border-radius:12px;padding:13px}.bubble{max-width:88%;padding:11px 13px;border-radius:12px;margin:8px 0;background:#241731;font-size:12px;line-height:1.5}.bubble.user{margin-left:auto;background:#512080}.chatrow{display:flex;gap:8px;margin-top:10px}.chatrow input{flex:1;min-width:0}.file{border:1px dashed #76519a;padding:20px;border-radius:12px;text-align:center;color:var(--muted);font-size:12px}.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}.card{padding:15px}.card b{display:block;font-size:13px;margin-bottom:6px}.card span{font-size:11px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:#766a83;font-size:10px;padding:25px;border-top:1px solid #ffffff0d;margin-top:35px}
+@media(max-width:680px){header{height:60px;padding:0 14px}.brand{font-size:17px}.pill{display:none}main{padding:25px 13px}.layout{grid-template-columns:1fr}.side{display:flex;gap:5px;overflow:auto;padding:8px}.side small{display:none}.nav{white-space:nowrap;width:auto;margin:0;padding:10px}.stats{grid-template-columns:1fr 1fr}.featuregrid{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">GODGEN <b>AI</b></div>
-    <div class="status">✦ CREATIVE WORKSPACE</div>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="eyebrow">Your imagination, amplified</div>
-      <h1>Imagine Beyond.</h1>
-      <p class="sub">Turn the ideas in your head into visuals worth sharing. Your creative workspace starts here.</p>
-    </section>
-    <section class="workspace">
-      <label for="prompt">Describe the image you want to create</label>
-      <textarea id="prompt" maxlength="1200" placeholder="A majestic futuristic city glowing under a violet sky, cinematic lighting, intricate details..."></textarea>
-      <div class="hint">Tip: describe the subject, setting, lighting and mood for a clearer prompt.</div>
-      <div class="options">
-        <div><label for="style">Visual style</label><select id="style"><option>Photorealistic</option><option>Cinematic</option><option>Anime</option><option>3D render</option><option>Fantasy art</option><option>Digital illustration</option><option>Pixel art</option></select></div>
-        <div><label for="ratio">Aspect ratio</label><select id="ratio"><option value="1:1">Square · 1:1</option><option value="16:9">Landscape · 16:9</option><option value="9:16">Portrait · 9:16</option><option value="4:3">Classic · 4:3</option></select></div>
-      </div>
-      <button class="generate" type="button" onclick="preparePrompt()">✦ PREPARE GENERATION</button>
-      <div class="notice" id="notice" role="status"></div>
-    </section>
-    <section class="features" aria-label="Platform features">
-      <div class="feature"><strong>✧ Prompt studio</strong><span>Shape your idea with style and composition settings.</span></div>
-      <div class="feature"><strong>◈ Creative control</strong><span>Choose an aspect ratio for your intended artwork.</span></div>
-      <div class="feature"><strong>⌘ Built to grow</strong><span>Designed for future image generation and editing tools.</span></div>
-    </section>
-  </main>
-  <footer>GODGEN AI · VERSION 0.1 · MADE FOR CREATORS</footer>
-  <script>
-    function preparePrompt(){
-      const prompt=document.getElementById('prompt').value.trim();
-      const notice=document.getElementById('notice');
-      if(!prompt){notice.style.display='block';notice.textContent='Please describe your image first.';return;}
-      const style=document.getElementById('style').value;
-      const ratio=document.getElementById('ratio').value;
-      notice.style.display='block';
-      notice.innerHTML='<strong>Your generation brief is ready.</strong><br>Style: '+escapeHtml(style)+' · Aspect ratio: '+escapeHtml(ratio)+'<br><br>The image-generation engine is not connected yet. This prototype prepares your brief; it does not generate an image yet.';
-    }
-    function escapeHtml(value){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  </script>
-</body>
-</html>
+<header><div class="brand">GODGEN <b>AI</b></div><div class="right"><span class="pill">✦ PRIVATE BETA · STAGE 02</span><button class="ghost" id="authBtn" onclick="showAuth()">Sign in</button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">Your imagination, amplified</div><h1>Imagine Beyond.</h1><p class="sub">One creative space for AI conversations, image ideas and your next big creation.</p></section>
+<div class="layout">
+<aside class="side">
+<small>Workspace</small><button class="nav active" data-view="create" onclick="go('create')">✧ Image Studio</button><button class="nav" data-view="chat" onclick="go('chat')">◈ AI Chat</button><button class="nav" data-view="files" onclick="go('files')">⌁ Attachments</button><small>Management</small><button class="nav" data-view="admin" onclick="go('admin')">⚙ Admin Panel</button>
+</aside>
+<section class="content">
+<div class="stats"><div class="stat"><b id="quota">10 / 10</b><span>Image generations left today*</span><div class="bar"><i id="quotaBar" style="width:0%"></i></div></div><div class="stat"><b>∞</b><span>Chat message cap in app*</span></div><div class="stat"><b>3</b><span>Workspace tools</span></div></div>
+<section class="panel view" id="create"><h2>Image Studio</h2><p class="muted">Describe your vision and prepare a generation request.</p>
+<div class="field"><label for="prompt">Your image prompt</label><textarea id="prompt" maxlength="1200" placeholder="A futuristic city floating above the clouds, violet sunset, cinematic lighting..."></textarea></div>
+<div class="grid2"><div class="field"><label for="style">Visual style</label><select id="style"><option>Photorealistic</option><option>Cinematic</option><option>Anime</option><option>3D render</option><option>Fantasy art</option><option>Digital illustration</option><option>Pixel art</option></select></div><div class="field"><label for="ratio">Aspect ratio</label><select id="ratio"><option>1:1 Square</option><option>16:9 Landscape</option><option>9:16 Portrait</option><option>4:3 Classic</option></select></div></div>
+<button class="wide" onclick="prepare()">✦ PREPARE GENERATION</button><div class="notice" id="imageNotice">Image generation is not connected yet. The daily 10-image allowance will be enforced by the server after backend setup.</div></section>
+<section class="panel view hidden" id="chat"><h2>GODGEN AI Chat</h2><p class="muted">Ask, brainstorm, plan or refine your creative ideas.</p><div class="chatbox" id="chatbox"><div class="bubble">Welcome to GODGEN AI. Chat service setup is pending. Once connected, you’ll be able to chat here.</div></div><div class="chatrow"><input id="chatInput" placeholder="Write a message..." disabled><button disabled>Send</button></div><p class="muted">No app-level daily message cap selected. Actual usage remains subject to the connected AI provider’s limits.</p></section>
+<section class="panel view hidden" id="files"><h2>Attachments</h2><p class="muted">Planned support: images, PDF files and documents.</p><div class="file">＋<br><br>Image · PDF · DOC · DOCX · TXT<br><small>Secure private storage will be enabled after backend setup.</small><br><input type="file" accept="image/*,.pdf,.doc,.docx,.txt" multiple disabled style="margin-top:15px"></div><div class="notice">Uploads are currently disabled. Files must be validated and stored in a private bucket before this feature goes live.</div></section>
+<section class="panel view hidden" id="admin"><h2>Owner & Staff Admin</h2><p class="muted">A private control room for the owner and staff members selected by the owner.</p><div class="stats"><div class="stat"><b>Owner</b><span>Full control</span></div><div class="stat"><b>Staff</b><span>Invited by owner</span></div><div class="stat"><b>10/day</b><span>Image limit per user</span></div></div><div class="notice">Admin access is not active in this preview. After authentication is configured, only server-approved owner/staff accounts will be able to open protected admin data. Never use a public URL or frontend flag as an admin password.</div><p class="muted">Planned controls: user list, block/unblock, staff invitations, usage overview and announcements.</p></section>
+</section></div>
+<div class="featuregrid"><div class="card"><b>✧ Create</b><span>Prompt studio with style and aspect ratio controls.</span></div><div class="card"><b>◈ Converse</b><span>AI chat interface prepared for a secure provider connection.</span></div><div class="card"><b>⌁ Upload</b><span>Images and common document formats planned with private storage.</span></div></div>
+</main><footer>GODGEN AI · STAGE 02 · IMAGINE BEYOND</footer>
+<div id="authModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:10;display:none;place-items:center;padding:16px"><div class="panel" style="width:min(420px,100%)"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Account access</h2><button class="ghost" onclick="hideAuth()">Close</button></div><p class="muted">Create an account or sign in. Live authentication will be enabled after connecting the secure backend.</p><div class="grid2"><button onclick="authMode('login')" class="ghost">Sign in</button><button onclick="authMode('signup')" class="ghost">Register</button></div><div class="field"><label>Email</label><input type="email" placeholder="you@example.com" disabled></div><div class="field"><label>Password</label><input type="password" placeholder="At least 8 characters" disabled></div><div class="notice">Authentication is not connected yet. Do not enter a real password in this preview.</div></div></div>
+<script>
+function go(name){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(name).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===name));}
+function prepare(){const p=document.getElementById('prompt').value.trim(),n=document.getElementById('imageNotice');if(!p){n.textContent='Please describe your image first.';return;}n.textContent='Your brief is ready · Style: '+document.getElementById('style').value+' · Ratio: '+document.getElementById('ratio').value+'. Generation is not active until a secure image provider is connected.';}
+function showAuth(){const m=document.getElementById('authModal');m.style.display='grid';m.classList.remove('hidden')}function hideAuth(){const m=document.getElementById('authModal');m.style.display='none';m.classList.add('hidden')}function authMode(mode){document.querySelector('#authModal h2').textContent=mode==='login'?'Sign in':'Create account';}
+</script>
+</body></html>
