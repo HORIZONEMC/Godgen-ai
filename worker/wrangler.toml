@@ -12,5 +12,5 @@ migrations_dir = "migrations"
 binding = "AI"
 
 [vars]
-CHAT_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+CHAT_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell"
