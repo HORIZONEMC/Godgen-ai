@@ -5,7 +5,7 @@ compatibility_date = "2026-12-18"
 [[d1_databases]]
 binding = "DB"
 database_name = "godgen-ai-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "5a0e57c6-721b-4ce2-a6d0-bd4e1f241b0d"
 migrations_dir = "migrations"
 
 [ai]
