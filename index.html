@@ -38,10 +38,45 @@ footer{text-align:center;color:#766a83;font-size:10px;padding:25px;border-top:1p
 </section></div>
 <div class="featuregrid"><div class="card"><b>✧ Create</b><span>Prompt studio with style and aspect ratio controls.</span></div><div class="card"><b>◈ Converse</b><span>AI chat interface prepared for a secure provider connection.</span></div><div class="card"><b>⌁ Upload</b><span>Images and common document formats planned with private storage.</span></div></div>
 </main><footer>GODGEN AI · STAGE 02 · IMAGINE BEYOND</footer>
-<div id="authModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:10;display:none;place-items:center;padding:16px"><div class="panel" style="width:min(420px,100%)"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Account access</h2><button class="ghost" onclick="hideAuth()">Close</button></div><p class="muted">Create an account or sign in. Live authentication will be enabled after connecting the secure backend.</p><div class="grid2"><button onclick="authMode('login')" class="ghost">Sign in</button><button onclick="authMode('signup')" class="ghost">Register</button></div><div class="field"><label>Email</label><input type="email" placeholder="you@example.com" disabled></div><div class="field"><label>Password</label><input type="password" placeholder="At least 8 characters" disabled></div><div class="notice">Authentication is not connected yet. Do not enter a real password in this preview.</div></div></div>
+<div id="authModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:10;display:none;place-items:center;padding:16px"><div class="panel" style="width:min(420px,100%)"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Account access</h2><button class="ghost" onclick="hideAuth()">Close</button></div><p class="muted">Create an account or sign in to your GODGEN AI workspace.</p><div class="grid2"><button onclick="authMode('login')" class="ghost">Sign in</button><button onclick="authMode('signup')" class="ghost">Register</button></div><div class="field" id="displayNameField"><label>Display name</label><input id="authName" type="text" maxlength="60" placeholder="Your name"></div><div class="field"><label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 10 characters"></div><button class="wide" id="authSubmit" onclick="submitAuth()">Create account</button><div class="notice" id="authNotice" role="status">Use a password of at least 10 characters.</div></div></div>
 <script>
 function go(name){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(name).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===name));}
 function prepare(){const p=document.getElementById('prompt').value.trim(),n=document.getElementById('imageNotice');if(!p){n.textContent='Please describe your image first.';return;}n.textContent='Your brief is ready · Style: '+document.getElementById('style').value+' · Ratio: '+document.getElementById('ratio').value+'. Generation is not active until a secure image provider is connected.';}
-function showAuth(){const m=document.getElementById('authModal');m.style.display='grid';m.classList.remove('hidden')}function hideAuth(){const m=document.getElementById('authModal');m.style.display='none';m.classList.add('hidden')}function authMode(mode){document.querySelector('#authModal h2').textContent=mode==='login'?'Sign in':'Create account';}
+const API_BASE='https://godgen-ai-api.saskeuchiha45701.workers.dev';
+let currentAuthMode='login';
+function showAuth(){const m=document.getElementById('authModal');m.style.display='grid';m.classList.remove('hidden');authMode('login')}
+function hideAuth(){const m=document.getElementById('authModal');m.style.display='none';m.classList.add('hidden')}
+function authMode(mode){
+  currentAuthMode=mode;
+  document.querySelector('#authModal h2').textContent=mode==='login'?'Sign in':'Create account';
+  document.getElementById('authSubmit').textContent=mode==='login'?'Sign in':'Create account';
+  document.getElementById('displayNameField').classList.toggle('hidden',mode==='login');
+  document.getElementById('authPassword').autocomplete=mode==='login'?'current-password':'new-password';
+  document.getElementById('authNotice').textContent=mode==='login'?'Sign in with your registered email and password.':'Create a password with at least 10 characters.';
+}
+async function submitAuth(){
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value;
+  const displayName=document.getElementById('authName').value.trim();
+  const notice=document.getElementById('authNotice');
+  const submit=document.getElementById('authSubmit');
+  if(!email||!password){notice.textContent='Enter your email and password.';return;}
+  if(currentAuthMode==='signup'&&password.length<10){notice.textContent='Password must be at least 10 characters.';return;}
+  submit.disabled=true;notice.textContent='Please wait…';
+  try{
+    const response=await fetch(API_BASE+(currentAuthMode==='signup'?'/api/auth/register':'/api/auth/login'),{
+      method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({email,password,displayName})
+    });
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'Authentication failed.');
+    localStorage.setItem('godgen_token',data.token);
+    localStorage.setItem('godgen_user',JSON.stringify(data.user));
+    document.getElementById('authBtn').textContent=data.user.displayName||data.user.email;
+    notice.textContent='Success! You are signed in.';
+    setTimeout(hideAuth,700);
+  }catch(error){notice.textContent=error.message||'Could not connect. Please try again.';}
+  finally{submit.disabled=false;}
+}
 </script>
 </body></html>
