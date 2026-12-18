@@ -84,11 +84,9 @@ drop policy if exists "read own generations or admin" on public.generations;
 create policy "read own generations or admin" on public.generations for select
 using (user_id = auth.uid() or public.is_admin());
 
+-- No direct client INSERT policy: generation reservations must pass through
+-- reserve_generation() so users cannot bypass the 10-per-day quota.
 drop policy if exists "insert own generations" on public.generations;
-create policy "insert own generations" on public.generations for insert
-with check (user_id = auth.uid() and not exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.is_blocked
-));
 
 drop policy if exists "read own chat" on public.chat_messages;
 create policy "read own chat" on public.chat_messages for select
