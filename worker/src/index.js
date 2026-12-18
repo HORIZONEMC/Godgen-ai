@@ -1,5 +1,5 @@
 const ALLOWED_ORIGIN = "https://horizonemc.github.io";
-const CHAT_MODEL_DEFAULT = "@cf/meta/llama-3.1-8b-instruct";
+const CHAT_MODEL_DEFAULT = "@cf/google/gemma-4-26b-a4b-it";
 const IMAGE_MODEL_DEFAULT = "@cf/black-forest-labs/flux-1-schnell";
 const SESSION_DAYS = 7;
 
