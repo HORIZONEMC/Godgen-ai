@@ -99,10 +99,10 @@ export default {
         const id = crypto.randomUUID();
         const salt = randomToken().slice(0, 32);
         const hash = await passwordHash(password, salt);
-        const ownerEmail = String(env.OWNER_EMAIL || "").trim().toLowerCase();
-        const role = ownerEmail && email === ownerEmail ? "owner" : "user";
-        await env.DB.prepare("INSERT INTO users (id,email,display_name,password_hash,password_salt,role) VALUES (?,?,?,?,?,?)")
-          .bind(id, email, displayName, hash, salt, role).run();
+        // New registrations are always ordinary users. Promote the owner manually
+        // from the private D1 console after confirming the account email.
+        await env.DB.prepare("INSERT INTO users (id,email,display_name,password_hash,password_salt,role) VALUES (?,?,?,?,?,'user')")
+          .bind(id, email, displayName, hash, salt).run();
         const token = await createSession(env.DB, id);
         return json({ token, user: { id, email, displayName, role } }, 201, origin);
       }
