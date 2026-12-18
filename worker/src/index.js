@@ -126,34 +126,36 @@ export default {
         return json({ ok: true }, 200, origin);
       }
 
+      // Guest chat: no account, session, or database history required.
+      // The browser sends a short conversation history for this request only.
+      if (url.pathname === "/api/chat" && request.method === "POST") {
+        const data = await body(request);
+        const incoming = Array.isArray(data?.messages) ? data.messages : [{ role: "user", content: data?.message }];
+        const messages = incoming.slice(-12).map(item => ({
+          role: item?.role === "assistant" ? "assistant" : "user",
+          content: String(item?.content || "").trim().slice(0, 4000)
+        })).filter(item => item.content);
+        if (!messages.length || messages[messages.length - 1].role !== "user") {
+          return fail("Send a message to start chatting.", 400, origin);
+        }
+        let result;
+        try {
+          result = await env.AI.run(env.CHAT_MODEL || CHAT_MODEL_DEFAULT, { messages });
+        } catch (error) {
+          console.error("Guest chat AI error:", error?.message || String(error));
+          return fail("AI chat is temporarily unavailable. Please try again shortly.", 503, origin);
+        }
+        const answer = String(result?.response || result?.choices?.[0]?.message?.content || result?.output || "").trim();
+        if (!answer) return fail("The AI model returned an empty response. Try again.", 502, origin);
+        return json({ answer }, 200, origin);
+      }
+
       const user = await auth(request, env);
       if (!user) return fail("Please sign in first.", 401, origin);
       if (user.is_blocked) return fail("This account is blocked.", 403, origin);
 
       if (url.pathname === "/api/auth/me" && request.method === "GET") {
         return json({ user: { id: user.id, email: user.email, displayName: user.display_name, role: user.role } }, 200, origin);
-      }
-
-      if (url.pathname === "/api/chat" && request.method === "POST") {
-        const data = await body(request);
-        const message = String(data?.message || "").trim();
-        if (!message || message.length > 4000) return fail("Message must be between 1 and 4000 characters.", 400, origin);
-        await env.DB.prepare("INSERT INTO chat_messages (id,user_id,role,content) VALUES (?,?,?,?)")
-          .bind(crypto.randomUUID(), user.id, "user", message).run();
-        const history = await env.DB.prepare("SELECT role,content FROM chat_messages WHERE user_id=? ORDER BY created_at DESC LIMIT 12")
-          .bind(user.id).all();
-        const messages = (history.results || []).reverse().map(row => ({ role: row.role, content: row.content }));
-        let result;
-        try {
-          result = await env.AI.run(env.CHAT_MODEL || CHAT_MODEL_DEFAULT, { messages });
-        } catch {
-          return fail("AI chat is temporarily unavailable. Check the Workers AI binding and account usage.", 503, origin);
-        }
-        const answer = String(result?.response || result?.choices?.[0]?.message?.content || result?.output || "").trim();
-        if (!answer) return fail("The AI model returned an empty response. Try again.", 502, origin);
-        await env.DB.prepare("INSERT INTO chat_messages (id,user_id,role,content) VALUES (?,?,?,?)")
-          .bind(crypto.randomUUID(), user.id, "assistant", answer).run();
-        return json({ answer }, 200, origin);
       }
 
       if (url.pathname === "/api/image" && request.method === "POST") {
