@@ -140,7 +140,7 @@ export default {
         }
         let result;
         try {
-          result = await env.AI.run(env.CHAT_MODEL || CHAT_MODEL_DEFAULT, { messages });
+          result = await env.AI.run(CHAT_MODEL_DEFAULT, { messages });
         } catch (error) {
           console.error("Guest chat AI error:", error?.message || String(error));
           return fail("AI chat is temporarily unavailable. Please try again shortly.", 503, origin);
