@@ -104,7 +104,7 @@ export default {
         await env.DB.prepare("INSERT INTO users (id,email,display_name,password_hash,password_salt,role) VALUES (?,?,?,?,?,'user')")
           .bind(id, email, displayName, hash, salt).run();
         const token = await createSession(env.DB, id);
-        return json({ token, user: { id, email, displayName, role } }, 201, origin);
+        return json({ token, user: { id, email, displayName, role: "user" } }, 201, origin);
       }
 
       if (url.pathname === "/api/auth/login" && request.method === "POST") {
