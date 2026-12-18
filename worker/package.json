@@ -1,0 +1,13 @@
+{
+  "name": "godgen-ai-worker",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate:remote": "wrangler d1 migrations apply godgen-ai-db --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.33.1"
+  }
+}
